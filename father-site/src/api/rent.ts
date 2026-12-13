@@ -1,5 +1,5 @@
 export interface RentRequest {
-  tractorId: string | null
+  mode: 'rent' | 'callback'
   name: string
   phone: string
 }
@@ -14,8 +14,8 @@ export interface RentRequest {
  *   })
  *   if (!res.ok) throw new Error('Не удалось отправить заявку')
  *
- * Бэкенд сам перешлёт заявку куда нужно: звоночек/СМС менеджеру
- * или сообщение в Max / Telegram боту диспетчера.
+ * Бэкенд сам перешлёт заявку куда нужно: звоночек/СМС отцу
+ * или сообщение в Max / Telegram.
  */
 export async function submitRentRequest(req: RentRequest): Promise<void> {
   await new Promise(resolve => setTimeout(resolve, 700))

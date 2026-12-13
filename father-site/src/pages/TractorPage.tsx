@@ -1,46 +1,43 @@
-import { useEffect } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import { tractors, formatPrice } from '../data/tractors'
-import { CheckIcon, TractorArt } from '../components/illustrations'
+import { TRACTOR } from '../data/tractor'
+import { formatPrice } from '../lib/format'
+import { useReveal } from '../lib/reveal'
+import PhotoSlot from '../components/PhotoSlot'
+import { CheckIcon } from '../components/illustrations'
 
 interface Props {
-  onRent: (id: string) => void
+  onRent: () => void
 }
 
 export default function TractorPage({ onRent }: Props) {
-  const { id } = useParams()
-  const t = tractors.find(x => x.id === id)
-
-  useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [id])
-
-  if (!t) {
-    return (
-      <main className="container tractor">
-        <Link className="back-link" to="/">← Вернуться в каталог</Link>
-        <p className="tractor__notfound">Такой машины в каталоге нет. Посмотрите другие модели — почти все свободны уже сегодня.</p>
-      </main>
-    )
-  }
+  useReveal()
 
   return (
     <main className="container tractor">
-      <Link className="back-link" to="/">← Вернуться в каталог</Link>
+      <div className="tractor__head" data-reveal>
+        <h1 className="tractor__title">
+          {TRACTOR.name} — колёсный экскаватор-погрузчик, который копает, грузит и планирует одной машиной
+        </h1>
+        <p className="tractor__tag">{TRACTOR.tagline}</p>
+      </div>
+
       <div className="tractor__layout">
-        <div className="tractor__art">
-          <TractorArt variant={t.art} />
+        <div className="tractor__art-block" data-reveal-left>
+          <PhotoSlot caption="Фронтальный ковш в работе — фото появится скоро" />
+          <PhotoSlot caption="Обратная лопата: копка траншеи — фото появится скоро" />
         </div>
-        <div>
-          <h1 className="tractor__title">{t.name}</h1>
-          <p className="tractor__tag">{t.tagline}</p>
+
+        <div data-reveal-right>
           <div className="tractor__price">
-            от {formatPrice(t.pricePerHour)} ₽ <span>/час, минимальная смена 4 часа</span>
+            от {formatPrice(TRACTOR.pricePerHour)} ₽ <span>/час, минимальная смена 4 часа</span>
           </div>
-          <p className="tractor__desc">{t.description}</p>
+          <div className="tractor__desc">
+            {TRACTOR.intro.map(p => (
+              <p key={p.slice(0, 24)}>{p}</p>
+            ))}
+          </div>
 
           <dl className="specs">
-            {t.specs.map(s => (
+            {TRACTOR.mainSpecs.map(s => (
               <div className="specs__row" key={s.label}>
                 <dt>{s.label}</dt>
                 <dd>{s.value}</dd>
@@ -49,7 +46,7 @@ export default function TractorPage({ onRent }: Props) {
           </dl>
 
           <ul className="features">
-            {t.features.map(f => (
+            {TRACTOR.equipment.map(f => (
               <li key={f}>
                 <CheckIcon />
                 {f}
@@ -57,11 +54,56 @@ export default function TractorPage({ onRent }: Props) {
             ))}
           </ul>
 
-          <button className="btn" onClick={() => onRent(t.id)}>
-            Арендовать
-          </button>
+          <div className="hero__actions">
+            <button className="btn" onClick={onRent}>
+              Арендовать
+            </button>
+            <button className="btn btn--ghost" onClick={() => document.getElementById('details')?.scrollIntoView({ behavior: 'smooth' })}>
+              Подробнее о машине
+            </button>
+          </div>
           <p className="tractor__shift">Подача на объект в черте города — бесплатно, за КАД считаем по 50 ₽/км.</p>
         </div>
+      </div>
+
+      <div id="details" className="specs-grid" data-reveal>
+        <div>
+          <h3>Габариты и размеры</h3>
+          <dl className="specs">
+            {TRACTOR.dimensions.map(s => (
+              <div className="specs__row" key={s.label}>
+                <dt>{s.label}</dt>
+                <dd>{s.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <div>
+          <h3>Модификации</h3>
+          <dl className="specs">
+            <div className="specs__row">
+              <dt>BL71</dt>
+              <dd>базовая версия</dd>
+            </div>
+            <div className="specs__row">
+              <dt>BL71b</dt>
+              <dd>аутригеры увеличенной площади</dd>
+            </div>
+            <div className="specs__row">
+              <dt>BL71Plus</dt>
+              <dd>увеличенная высота погрузки</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <div className="tractor__sections" data-reveal-left>
+        {TRACTOR.sections.map(s => (
+          <section className="section-block" key={s.title}>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </section>
+        ))}
       </div>
     </main>
   )

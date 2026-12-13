@@ -1,28 +1,35 @@
 import { Link } from 'react-router-dom'
-import { LogoMark } from './illustrations'
+import { BRAND, PHONE, PHONE_HREF, HOURS, EMAIL } from '../data/site'
+import { TractorIcon } from './illustrations'
 
 export default function Footer() {
   return (
-    <footer className="footer" id="contacts">
+    <footer className="footer">
       <div className="container">
         <div className="footer__inner">
           <div>
             <Link to="/" className="logo">
-              <LogoMark />
-              TractorFather
+              <TractorIcon />
+              {BRAND}
             </Link>
             <p className="footer__about">
-              Аренда тракторов-экскаваторов с экипажем в Санкт-Петербурге и Ленобласти. Работаем с 2019 года.
+              Экскаватор-погрузчик Volvo BL71 с оператором: копка, погрузка, планировка,
+              расчистка снега, демонтаж. Санкт-Петербург и Ленобласть.
             </p>
           </div>
+          <nav className="footer__nav">
+            <Link to="/services">Услуги и цены</Link>
+            <Link to="/tractor">Трактор Volvo BL71</Link>
+            <Link to="/about">Обо мне</Link>
+          </nav>
           <div className="footer__contacts">
-            <a className="footer__phone" href="tel:+79214567890">+7 (921) 456-78-90</a>
-            <span>ежедневно 7:00–22:00</span>
-            <a className="footer__mail" href="mailto:arena@tractorfather.ru">arena@tractorfather.ru</a>
+            <a className="footer__phone" href={PHONE_HREF}>{PHONE}</a>
+            <span>{HOURS}</span>
+            <a className="footer__mail" href={`mailto:${EMAIL}`}>{EMAIL}</a>
           </div>
         </div>
         <div className="footer__note">
-          <span>© 2026 ООО «ТракторФазер», ИНН 7812345678</span>
+          <span>© 2026 {BRAND}, ИП Соловьев, ИНН 7812345678</span>
           <span>СПб, ул. Пулковская, 12к3</span>
         </div>
       </div>

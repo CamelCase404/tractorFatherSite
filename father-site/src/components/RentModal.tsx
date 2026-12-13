@@ -1,12 +1,11 @@
 import { useEffect, useState, type FormEvent } from 'react'
-import { tractors } from '../data/tractors'
+import { TRACTOR } from '../data/tractor'
 import { submitRentRequest } from '../api/rent'
 import { CloseIcon, SuccessIcon } from './illustrations'
 
 export interface RentModalState {
   open: boolean
   mode: 'rent' | 'callback'
-  tractorId: string | null
 }
 
 interface Props {
@@ -59,8 +58,6 @@ export default function RentModal({ state, onClose }: Props) {
 
   if (!state.open) return null
 
-  const tractor = state.tractorId ? tractors.find(t => t.id === state.tractorId) : undefined
-
   const submit = async (e: FormEvent) => {
     e.preventDefault()
     const next: typeof errors = {}
@@ -69,7 +66,7 @@ export default function RentModal({ state, onClose }: Props) {
     setErrors(next)
     if (Object.keys(next).length > 0) return
     setStatus('sending')
-    await submitRentRequest({ tractorId: state.tractorId, name: name.trim(), phone })
+    await submitRentRequest({ mode: state.mode, name: name.trim(), phone })
     setStatus('done')
   }
 
@@ -91,8 +88,8 @@ export default function RentModal({ state, onClose }: Props) {
             <div>
               <h3 className="success__title">Заявка принята</h3>
               <p className="success__text">
-                {tractor
-                  ? `Перезвоним в течение 15 минут и подтвердим аренду «${tractor.name}». Диспетчер на связи с 7:00 до 22:00.`
+                {state.mode === 'rent'
+                  ? `Перезвоним в течение 15 минут и согласуем дату и время работ на ${TRACTOR.name}. Диспетчер на связи с 7:00 до 22:00.`
                   : 'Перезвоним в течение 15 минут в рабочее время — с 7:00 до 22:00.'}
               </p>
               <button className="btn" onClick={onClose}>
@@ -102,10 +99,10 @@ export default function RentModal({ state, onClose }: Props) {
           </div>
         ) : (
           <>
-            <h3 className="modal__title">{state.mode === 'rent' ? 'Аренда техники' : 'Заказать звонок'}</h3>
+            <h3 className="modal__title">{state.mode === 'rent' ? `Аренда ${TRACTOR.name}` : 'Заказать звонок'}</h3>
             <p className="modal__sub">
-              {tractor
-                ? `Машина: ${tractor.name}. Менеджер согласует дату и время подачи на объект.`
+              {state.mode === 'rent'
+                ? 'Машина с оператором. Перезвоним, уточним задачу и согласуем дату подачи на объект.'
                 : 'Оставьте контакты — перезвоним и ответим на вопросы по технике и ценам.'}
             </p>
             <form onSubmit={submit} noValidate>
