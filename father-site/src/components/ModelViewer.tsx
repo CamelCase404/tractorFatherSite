@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { CubeIcon } from './illustrations'
 
 /* Положи файл модели в public/models/volvo-bl71.glb — и она закрутится здесь. */
-const MODEL_SRC = '/models/volvo-bl71.glb'
+const MODEL_SRC = '/models/handshake.glb'
 
 export default function ModelViewer() {
   const hostRef = useRef<HTMLDivElement>(null)
@@ -14,10 +14,10 @@ export default function ModelViewer() {
     if (!host) return
     const el = document.createElement('model-viewer')
     el.setAttribute('src', MODEL_SRC)
-    el.setAttribute('alt', '3D-модель экскаватора-погрузчика Volvo BL71')
+    el.setAttribute('alt', 'Два пожатых друг другу руки — знак доверия')
     el.setAttribute('auto-rotate', '')
     el.setAttribute('camera-controls', '')
-    el.setAttribute('rotation-per-second', '18deg')
+    el.setAttribute('rotation-per-second', '9deg')
     el.setAttribute('shadow-intensity', '0')
     const onLoad = () => setReady(true)
     const onError = () => setFailed(true)
@@ -43,8 +43,8 @@ export default function ModelViewer() {
         <div className="model-box__fallback">
           <CubeIcon />
           <span>
-            Здесь будет крутиться 3D-модель Volvo BL71. Положи файл volvo-bl71.glb
-            в папку public/models — и модель появится сама: её можно вращать мышью.
+            Здесь будет крутиться 3D-модель рукопожатия — символ доверия. Положи файл handshake.glb
+            в папку public/models — и руки появятся сами: их можно вращать мышью.
           </span>
         </div>
       )}

@@ -6,7 +6,6 @@ import { faq } from '../data/faq'
 import { PHONE, PHONE_HREF, HOURS } from '../data/site'
 import { formatPrice } from '../lib/format'
 import { useReveal } from '../lib/reveal'
-import PhotoSlot from '../components/PhotoSlot'
 
 const WHY_ME = [
   {
@@ -14,20 +13,20 @@ const WHY_ME = [
     text: 'Наёмных операторов нет: кто обсудил с вами задачу по телефону, тот и приедет на объект и лично ответит за результат. За рулём спецтехники — лет, и за это время ни один объект не был брошен на полпути.',
   },
   {
-    title: 'Машина — личная, а не арендованная у посредников',
-    text: 'Volvo BL71 куплена мной и обслуживается по регламенту, на оригинальных запчастях и маслах. Поломки я предупреждаю до того, как они случатся, поэтому ваша работа не встанет на объекте из-за чужой экономии на сервисе.',
+    title: 'Трактор — личный, а не арендованный у посредников',
+    text: 'Volvo BL71 куплен мной и обслуживается по регламенту, на оригинальных запчастях и маслах. Поломки я предупреждаю до того, как они случатся, поэтому ваша работа не встанет на объекте из-за чужой экономии на сервисе.',
   },
   {
     title: 'Цену фиксирую сам и она не меняется на месте',
     text: 'Ставку называю при заявке, и именно она попадает в чек или договор. Никаких доплат «за сложность» при приёмке: сколько договорились по телефону, столько и заплатите.',
   },
   {
-    title: 'Подаю машину вовремя, а не «в течение дня»',
+    title: 'Подаю трактор вовремя, а не «в течение дня»',
     text: 'Приезжаю к согласованному времени. Опоздание больше чем на 30 минут означает час работы бесплатно — это условие прописано в договоре, а не обещается на словах.',
   },
   {
     title: 'Работаю без выходных и праздников',
-    text: 'На связи с 7:00 до 22:00 каждый день, включая праздники. Срочные заявки — ночные аварии, снегопады, прорывы — беру в работу, как только машина освобождается.',
+    text: 'На связи с 7:00 до 22:00 каждый день, включая праздники. Срочные заявки — ночные аварии, снегопады, прорывы — беру в работу, как только трактор освобождается.',
   },
 ]
 
@@ -48,13 +47,13 @@ export default function HomePage({ onCallback }: Props) {
       <section className="hero">
         <div className="container">
           <div className="hero__top" data-reveal>
-            <h1 className="hero__title">Аренда экскаватора-погрузчика Volvo BL71</h1>
+            <h1 className="hero__title">Копает, грузит, чистит — один трактор на весь объект</h1>
             <div className="hero__price">
               от {formatPrice(TRACTOR.pricePerHour)} ₽ <span>/час, с оператором и топливом</span>
             </div>
             <p className="hero__note">
               Копка траншей и котлованов, погрузка, планировка, расчистка снега, демонтаж.
-              Звоните напрямую владельцу машины — без диспетчерских наценок.
+              Звоните напрямую владельцу трактора — без диспетчерских наценок.
             </p>
             <div className="hero__actions">
               <button className="btn" onClick={onCallback}>
@@ -68,7 +67,7 @@ export default function HomePage({ onCallback }: Props) {
 
           <div className="hero__cols">
             <div className="hero__model" data-reveal-left>
-              <PhotoSlot caption="Volvo BL71 на объекте — фото появится скоро" />
+              <div className="hero__art-img"><img src="/photos/handShake.png" alt="Рукопожатие — знак доверия" /></div>
             </div>
             <div className="hero__why" data-reveal-right>
               <h2 className="hero__why-title">Почему выбирают именно меня</h2>
@@ -104,7 +103,7 @@ export default function HomePage({ onCallback }: Props) {
           </div>
           <div className="services services--preview" data-reveal>
             {services.slice(0, 3).map((s, i) => (
-              <Link className="service" to={`/services/${s.id}`} key={s.id}>
+              <Link className={`service ${s.id === 'snow' ? 'service--popular' : ''}`} to={`/services/${s.id}`} key={s.id}>
                 <div className="service__num">{String(i + 1).padStart(2, '0')}</div>
                 <h3 className="service__title">{s.title}</h3>
                 <p className="service__text">{s.text}</p>

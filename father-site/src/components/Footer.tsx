@@ -1,6 +1,5 @@
 import { Link } from 'react-router-dom'
 import { BRAND, OWNER_SHORT, PHONE, PHONE_HREF, HOURS, EMAIL } from '../data/site'
-import { TractorIcon } from './illustrations'
 
 export default function Footer() {
   return (
@@ -9,18 +8,18 @@ export default function Footer() {
         <div className="footer__inner">
           <div>
             <Link to="/" className="logo">
-              <TractorIcon />
               {BRAND}
             </Link>
             <p className="footer__about">
               Экскаватор-погрузчик Volvo BL71 с оператором: копка, погрузка, планировка,
-              расчистка снега, демонтаж. Владелец машины — {OWNER_SHORT}.
-              Санкт-Петербург и Ленобласть.
+              расчистка снега, демонтаж. Владелец трактора — {OWNER_SHORT}.
+              Москва и область.
             </p>
           </div>
           <nav className="footer__nav">
             <Link to="/services">Услуги и цены</Link>
             <Link to="/tractor">Трактор Volvo BL71</Link>
+            <Link to="/how">Как работаю</Link>
             <Link to="/about">Обо мне</Link>
           </nav>
           <div className="footer__contacts">

@@ -7,6 +7,7 @@ import HomePage from './pages/HomePage'
 import ServicesPage from './pages/ServicesPage'
 import ServicePage from './pages/ServicePage'
 import TractorPage from './pages/TractorPage'
+import HowPage from './pages/HowPage'
 import AboutPage from './pages/AboutPage'
 
 function ScrollToTop() {
@@ -33,6 +34,7 @@ export default function App() {
         <Route path="/services" element={<ServicesPage />} />
         <Route path="/services/:id" element={<ServicePage onCallback={openCallback} />} />
         <Route path="/tractor" element={<TractorPage onRent={openRent} />} />
+        <Route path="/how" element={<HowPage />} />
         <Route path="/about" element={<AboutPage onCallback={openCallback} />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

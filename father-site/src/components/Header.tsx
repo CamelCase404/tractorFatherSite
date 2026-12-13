@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { BRAND, PHONE, PHONE_HREF, HOURS } from '../data/site'
-import { TractorIcon } from './illustrations'
+import { BRAND, PHONE, PHONE_HREF } from '../data/site'
 
 interface Props {
   onCallback: () => void
@@ -43,7 +42,6 @@ export default function Header({ onCallback }: Props) {
       <header className={`header ${scrolled ? 'is-scrolled' : ''} ${hidden && !menuOpen ? 'is-hidden' : ''}`}>
         <div className="header__inner">
           <Link to="/" className="logo header__logo" onClick={() => setMenuOpen(false)}>
-            <TractorIcon />
             {BRAND}
           </Link>
           <nav className="nav header__nav">
@@ -53,6 +51,9 @@ export default function Header({ onCallback }: Props) {
             <NavLink to="/tractor" className={({ isActive }) => (isActive ? 'is-active' : '')}>
               Трактор
             </NavLink>
+            <NavLink to="/how" className={({ isActive }) => (isActive ? 'is-active' : '')}>
+              Как работаю
+            </NavLink>
             <NavLink to="/about" className={({ isActive }) => (isActive ? 'is-active' : '')}>
               Обо мне
             </NavLink>
@@ -60,7 +61,6 @@ export default function Header({ onCallback }: Props) {
           <div className="header__contacts">
             <a className="header__phone" href={PHONE_HREF}>
               <b>{PHONE}</b>
-              <span>{HOURS}</span>
             </a>
             <button className="btn btn--small" onClick={onCallback}>
               Заявка
@@ -81,6 +81,7 @@ export default function Header({ onCallback }: Props) {
       <div className={`mobile-menu ${menuOpen ? 'is-open' : ''}`}>
         <Link to="/services">Услуги и цены</Link>
         <Link to="/tractor">Трактор Volvo BL71</Link>
+        <Link to="/how">Как работаю</Link>
         <Link to="/about">Обо мне</Link>
         <a className="mobile-menu__phone" href={PHONE_HREF}>{PHONE}</a>
         <button className="btn btn--block" onClick={() => { setMenuOpen(false); onCallback() }}>

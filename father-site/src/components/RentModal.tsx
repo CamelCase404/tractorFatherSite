@@ -102,7 +102,7 @@ export default function RentModal({ state, onClose }: Props) {
             <h3 className="modal__title">{state.mode === 'rent' ? `Аренда ${TRACTOR.name}` : 'Заказать звонок'}</h3>
             <p className="modal__sub">
               {state.mode === 'rent'
-                ? 'Машина с оператором. Перезвоним, уточним задачу и согласуем дату подачи на объект.'
+                ? 'Трактор с оператором. Перезвоним, уточним задачу и согласуем дату подачи на объект.'
                 : 'Оставьте контакты — перезвоним и ответим на вопросы по технике и ценам.'}
             </p>
             <form onSubmit={submit} noValidate>
