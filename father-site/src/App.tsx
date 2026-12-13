@@ -5,6 +5,7 @@ import Footer from './components/Footer'
 import RentModal, { type RentModalState } from './components/RentModal'
 import HomePage from './pages/HomePage'
 import ServicesPage from './pages/ServicesPage'
+import ServicePage from './pages/ServicePage'
 import TractorPage from './pages/TractorPage'
 import AboutPage from './pages/AboutPage'
 
@@ -29,7 +30,8 @@ export default function App() {
       <Header onCallback={openCallback} />
       <Routes>
         <Route path="/" element={<HomePage onCallback={openCallback} />} />
-        <Route path="/services" element={<ServicesPage onCallback={openCallback} />} />
+        <Route path="/services" element={<ServicesPage />} />
+        <Route path="/services/:id" element={<ServicePage onCallback={openCallback} />} />
         <Route path="/tractor" element={<TractorPage onRent={openRent} />} />
         <Route path="/about" element={<AboutPage onCallback={openCallback} />} />
         <Route path="*" element={<Navigate to="/" replace />} />

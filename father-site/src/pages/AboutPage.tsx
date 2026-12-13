@@ -1,6 +1,7 @@
 import { useReveal } from '../lib/reveal'
 import PhotoSlot from '../components/PhotoSlot'
 import { CheckIcon } from '../components/illustrations'
+import { OWNER_NAME } from '../data/site'
 
 interface Props {
   onCallback: () => void
@@ -20,7 +21,10 @@ export default function AboutPage({ onCallback }: Props) {
     <main className="container about">
       <div className="page-head" data-reveal>
         <h2 className="section__title">Обо мне</h2>
-        <p className="section__sub">Владелец машины и единственный оператор — без посредников и диспетчерских</p>
+        <p className="section__sub">
+          {OWNER_NAME} — владелец экскаватора-погрузчика Volvo BL71 и единственный оператор.
+          Без посредников и диспетчерских.
+        </p>
       </div>
 
       <div className="about__layout">

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { services } from '../data/services'
 import { useReveal } from '../lib/reveal'
 import { CheckIcon } from '../components/illustrations'
@@ -9,21 +10,22 @@ const STEPS = [
   { title: 'Работа и приёмка', text: 'Работаю по вашему плану, принимаете каждый этап. Оплата после приёмки смены.' },
 ]
 
-interface Props {
-  onCallback: () => void
-}
-
-export default function ServicesPage({ onCallback }: Props) {
+export default function ServicesPage() {
   useReveal()
 
   return (
     <main className="container tractor">
-      <h1 className="tractor__title">Услуги и цены</h1>
-      <p className="tractor__tag">Всё, что делает Volvo BL71 с оператором. Цена часа включает оператора и топливо.</p>
+      <div className="page-head" data-reveal>
+        <h1 className="section__title">Услуги и цены</h1>
+        <p className="section__sub">
+          Всё, что делаю на Volvo BL71. Нажмите на карточку — полный состав работ по услуге.
+          Цена часа включает оператора и топливо.
+        </p>
+      </div>
 
       <div className="services services--big" data-reveal>
         {services.map((s, i) => (
-          <article className="service service--big" key={s.id}>
+          <Link className="service" to={`/services/${s.id}`} key={s.id}>
             <div className="service__num">{String(i + 1).padStart(2, '0')}</div>
             <h3 className="service__title">{s.title}</h3>
             <p className="service__text">{s.text}</p>
@@ -36,14 +38,12 @@ export default function ServicesPage({ onCallback }: Props) {
               ))}
             </ul>
             <div className="service__price">{s.price}</div>
-            <button className="btn btn--small" onClick={onCallback}>
-              Оставить заявку
-            </button>
-          </article>
+            <div className="service__more">Подробнее →</div>
+          </Link>
         ))}
       </div>
 
-      <h2 className="section__title" style={{ marginTop: 56 }}>Как работаем</h2>
+      <h2 className="section__title" style={{ marginTop: 64 }}>Как работаем</h2>
       <div className="steps" data-reveal>
         {STEPS.map((s, i) => (
           <div className="step" key={s.title}>

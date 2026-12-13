@@ -42,11 +42,11 @@ export default function Header({ onCallback }: Props) {
     <>
       <header className={`header ${scrolled ? 'is-scrolled' : ''} ${hidden && !menuOpen ? 'is-hidden' : ''}`}>
         <div className="header__inner">
-          <Link to="/" className="logo" onClick={() => setMenuOpen(false)}>
+          <Link to="/" className="logo header__logo" onClick={() => setMenuOpen(false)}>
             <TractorIcon />
             {BRAND}
           </Link>
-          <nav className="nav">
+          <nav className="nav header__nav">
             <NavLink to="/services" className={({ isActive }) => (isActive ? 'is-active' : '')}>
               Услуги
             </NavLink>

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { BRAND, PHONE, PHONE_HREF, HOURS, EMAIL } from '../data/site'
+import { BRAND, OWNER_SHORT, PHONE, PHONE_HREF, HOURS, EMAIL } from '../data/site'
 import { TractorIcon } from './illustrations'
 
 export default function Footer() {
@@ -14,7 +14,8 @@ export default function Footer() {
             </Link>
             <p className="footer__about">
               Экскаватор-погрузчик Volvo BL71 с оператором: копка, погрузка, планировка,
-              расчистка снега, демонтаж. Санкт-Петербург и Ленобласть.
+              расчистка снега, демонтаж. Владелец машины — {OWNER_SHORT}.
+              Санкт-Петербург и Ленобласть.
             </p>
           </div>
           <nav className="footer__nav">
@@ -29,7 +30,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="footer__note">
-          <span>© 2026 {BRAND}, ИП Соловьев, ИНН 7812345678</span>
+          <span>© 2026 {BRAND}, ИП Соколов, ИНН 7812345678</span>
           <span>СПб, ул. Пулковская, 12к3</span>
         </div>
       </div>

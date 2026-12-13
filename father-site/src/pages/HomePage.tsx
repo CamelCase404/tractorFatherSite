@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { TRACTOR } from '../data/tractor'
 import { services } from '../data/services'
@@ -5,28 +6,28 @@ import { faq } from '../data/faq'
 import { PHONE, PHONE_HREF, HOURS } from '../data/site'
 import { formatPrice } from '../lib/format'
 import { useReveal } from '../lib/reveal'
-import ModelViewer from '../components/ModelViewer'
+import PhotoSlot from '../components/PhotoSlot'
 
-const WHY_FATHER = [
+const WHY_ME = [
   {
-    title: 'За рулём — сам отец, а не наёмный оператор',
-    text: 'Наёмных операторов нет: кто обсудил с вами задачу по телефону, тот и приедет на объект и лично ответит за результат. За — лет за рулём спецтехники ни один объект не брошен на полпути.',
+    title: 'За рулём — я лично, а не наёмный оператор',
+    text: 'Наёмных операторов нет: кто обсудил с вами задачу по телефону, тот и приедет на объект и лично ответит за результат. За рулём спецтехники — лет, и за это время ни один объект не был брошен на полпути.',
   },
   {
     title: 'Машина — личная, а не арендованная у посредников',
-    text: 'Volvo BL71 куплена в семью и обслуживается по регламенту, на оригинальных запчастях и маслах. Поломки предупреждаются до того, как случатся, поэтому ваша работа не встанет на объекте.',
+    text: 'Volvo BL71 куплена мной и обслуживается по регламенту, на оригинальных запчастях и маслах. Поломки я предупреждаю до того, как они случатся, поэтому ваша работа не встанет на объекте из-за чужой экономии на сервисе.',
   },
   {
-    title: 'Цена фиксируется на звонке и не меняется на месте',
-    text: 'Ставка называется при заявке и попадает в чек или договор именно такой. Никаких доплат «за сложность» при приёмке: сколько договорились, столько и заплатите.',
+    title: 'Цену фиксирую сам и она не меняется на месте',
+    text: 'Ставку называю при заявке, и именно она попадает в чек или договор. Никаких доплат «за сложность» при приёмке: сколько договорились по телефону, столько и заплатите.',
   },
   {
-    title: 'Подача вовремя, а не «в течение дня»',
-    text: 'Машина приезжает к согласованному времени. Опоздание больше чем на 30 минут означает час работы бесплатно — это условие прописано в договоре, а не обещается на словах.',
+    title: 'Подаю машину вовремя, а не «в течение дня»',
+    text: 'Приезжаю к согласованному времени. Опоздание больше чем на 30 минут означает час работы бесплатно — это условие прописано в договоре, а не обещается на словах.',
   },
   {
-    title: 'Работает без выходных и праздников',
-    text: 'На связи с 7:00 до 22:00 каждый день. Срочные заявки, включая ночные аварии и снегопады, берутся в работу, как только машина освобождается.',
+    title: 'Работаю без выходных и праздников',
+    text: 'На связи с 7:00 до 22:00 каждый день, включая праздники. Срочные заявки — ночные аварии, снегопады, прорывы — беру в работу, как только машина освобождается.',
   },
 ]
 
@@ -36,6 +37,11 @@ interface Props {
 
 export default function HomePage({ onCallback }: Props) {
   useReveal()
+  const [openIndex, setOpenIndex] = useState<number | null>(null)
+
+  const toggle = (i: number) => {
+    setOpenIndex(openIndex === i ? null : i)
+  }
 
   return (
     <main>
@@ -62,23 +68,55 @@ export default function HomePage({ onCallback }: Props) {
 
           <div className="hero__cols">
             <div className="hero__model" data-reveal-left>
-              <ModelViewer />
+              <PhotoSlot caption="Volvo BL71 на объекте — фото появится скоро" />
             </div>
             <div className="hero__why" data-reveal-right>
-              <h2 className="hero__why-title">Почему выбирают именно отца</h2>
-              <p className="hero__why-sub">Раскройте пункт — внутри пояснение, почему это важно на вашем объекте</p>
+              <h2 className="hero__why-title">Почему выбирают именно меня</h2>
+              <p className="hero__why-sub">Нажмите на пункт — внутри пояснение, почему это важно на вашем объекте</p>
               <div className="why-list">
-                {WHY_FATHER.map((w, i) => (
-                  <details key={w.title}>
-                    <summary>
+                {WHY_ME.map((w, i) => (
+                  <div className={`why-item ${openIndex === i ? 'is-open' : ''}`} key={w.title}>
+                    <div className="why-trigger" onClick={() => toggle(i)}>
                       <span className="why-num">{i + 1}</span>
                       {w.title}
-                    </summary>
-                    <p>{w.text}</p>
-                  </details>
+                      <span className="why-icon">+</span>
+                    </div>
+                    <div className="why-content">
+                      <div className="why-content-inner">
+                        <p>{w.text}</p>
+                      </div>
+                    </div>
+                  </div>
                 ))}
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <div className="section__head section__head--center" data-reveal>
+            <h2 className="section__title">Услуги</h2>
+            <p className="section__sub">
+              Основные направления работ. Полный список — на странице услуг.
+            </p>
+          </div>
+          <div className="services services--preview" data-reveal>
+            {services.slice(0, 3).map((s, i) => (
+              <Link className="service" to={`/services/${s.id}`} key={s.id}>
+                <div className="service__num">{String(i + 1).padStart(2, '0')}</div>
+                <h3 className="service__title">{s.title}</h3>
+                <p className="service__text">{s.text}</p>
+                <div className="service__price">{s.price}</div>
+                <div className="service__more">Подробнее →</div>
+              </Link>
+            ))}
+          </div>
+          <div style={{ marginTop: 32, textAlign: 'center' }}>
+            <Link className="btn" to="/services">
+              Все услуги и цены →
+            </Link>
           </div>
         </div>
       </section>
@@ -99,32 +137,6 @@ export default function HomePage({ onCallback }: Props) {
               ))}
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <div className="section__head section__head--center" data-reveal>
-            <h2 className="section__title">Что делаю машиной</h2>
-            <p className="section__sub">
-              Шесть направлений работ одной машиной. Состав и подробности по каждому — на странице услуг.
-            </p>
-          </div>
-          <div className="services" data-reveal>
-            {services.map((s, i) => (
-              <article className="service" key={s.id}>
-                <div className="service__num">{String(i + 1).padStart(2, '0')}</div>
-                <h3 className="service__title">{s.title}</h3>
-                <p className="service__text">{s.text}</p>
-                <div className="service__price">{s.price}</div>
-              </article>
-            ))}
-          </div>
-          <p style={{ marginTop: 30, textAlign: 'center' }}>
-            <Link className="link-arrow" to="/services">
-              Подробнее по каждой услуге →
-            </Link>
-          </p>
         </div>
       </section>
 
